@@ -1,0 +1,63 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cyclecare-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-cyclecare}
+      POSTGRES_USER: ${POSTGRES_USER:-cyclecare}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cyclecare}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-cyclecare} -d ${POSTGRES_DB:-cyclecare}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - cyclecare
+
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: cyclecare-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
+      ConnectionStrings__Default: "Host=postgres;Port=5432;Database=${POSTGRES_DB:-cyclecare};Username=${POSTGRES_USER:-cyclecare};Password=${POSTGRES_PASSWORD:-cyclecare}"
+      Jwt__Secret: ${JWT_SECRET:-please-change-this-to-a-long-random-secret-32+chars}
+      Jwt__Issuer: ${JWT_ISSUER:-CycleCare}
+      Jwt__Audience: ${JWT_AUDIENCE:-CycleCareClient}
+      Jwt__AccessTokenMinutes: ${JWT_ACCESS_MINUTES:-15}
+      Jwt__RefreshTokenDays: ${JWT_REFRESH_DAYS:-7}
+      Database__Seed: ${DATABASE_SEED:-true}
+      Cors__AllowedOrigins__0: ${WEB_ORIGIN:-http://localhost:8081}
+    ports:
+      - "${API_PORT:-5080}:8080"
+    networks:
+      - cyclecare
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    container_name: cyclecare-web
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "${WEB_PORT:-8081}:80"
+    networks:
+      - cyclecare
+
+volumes:
+  postgres_data:
+    name: cyclecare_postgres_data
+
+networks:
+  cyclecare:
+    driver: bridge

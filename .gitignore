@@ -1,0 +1,25 @@
+# Environment / secrets
+.env
+
+# .NET
+[Bb]in/
+[Oo]bj/
+*.user
+api/**/logs/
+
+# Node / Angular
+node_modules/
+web/dist/
+web/.angular/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Claude Code local settings
+.claude/

@@ -1,0 +1,128 @@
+/* CycleCare global theme — calm, clean, mobile-first.
+   Bootstrap is imported via angular.json; here we layer a soft palette on top. */
+
+:root {
+  --cc-primary: #b5668a;       /* muted rose */
+  --cc-primary-dark: #8f4a6c;
+  --cc-accent: #6c8ebf;        /* calm blue for fertile window */
+  --cc-bg: #faf6f8;
+  --cc-surface: #ffffff;
+  --cc-flow-light: #f3c1d4;
+  --cc-flow-medium: #e07ba3;
+  --cc-flow-heavy: #c0386b;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background: var(--cc-bg);
+  color: #34303a;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Re-tint Bootstrap primaries to the CycleCare rose. */
+.btn-primary {
+  --bs-btn-bg: var(--cc-primary);
+  --bs-btn-border-color: var(--cc-primary);
+  --bs-btn-hover-bg: var(--cc-primary-dark);
+  --bs-btn-hover-border-color: var(--cc-primary-dark);
+  --bs-btn-active-bg: var(--cc-primary-dark);
+  --bs-btn-disabled-bg: var(--cc-primary);
+  --bs-btn-disabled-border-color: var(--cc-primary);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--cc-primary);
+  --bs-btn-border-color: var(--cc-primary);
+  --bs-btn-hover-bg: var(--cc-primary);
+  --bs-btn-hover-border-color: var(--cc-primary);
+  --bs-btn-active-bg: var(--cc-primary);
+}
+
+.text-primary { color: var(--cc-primary) !important; }
+.link-primary { color: var(--cc-primary) !important; }
+
+.cc-card {
+  background: var(--cc-surface);
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(120, 80, 100, 0.08);
+}
+
+/* App shell: reserve space for the fixed bottom nav on mobile. */
+.cc-shell {
+  min-height: 100dvh;
+  padding-bottom: 5rem;
+}
+
+/* Bottom navigation (mobile-first). */
+.cc-bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1030;
+  background: var(--cc-surface);
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 -2px 12px rgba(120, 80, 100, 0.06);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.cc-bottom-nav a {
+  flex: 1;
+  text-align: center;
+  padding: 0.55rem 0;
+  color: #9b8e95;
+  font-size: 0.72rem;
+  text-decoration: none;
+}
+
+.cc-bottom-nav a i { font-size: 1.25rem; display: block; line-height: 1.2; }
+.cc-bottom-nav a.active { color: var(--cc-primary); }
+
+/* Flow dots used in the calendar / lists. */
+.cc-flow-dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  display: inline-block;
+}
+.cc-flow-none   { background: #e6e0e3; }
+.cc-flow-light  { background: var(--cc-flow-light); }
+.cc-flow-medium { background: var(--cc-flow-medium); }
+.cc-flow-heavy  { background: var(--cc-flow-heavy); }
+
+/* Calendar grid */
+.cc-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.25rem;
+}
+.cc-cal-cell {
+  aspect-ratio: 1 / 1;
+  border-radius: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  background: var(--cc-surface);
+  position: relative;
+}
+.cc-cal-empty { background: transparent; }
+.cc-cal-period { background: var(--cc-flow-medium); color: #fff; }
+.cc-cal-predicted { outline: 2px dashed var(--cc-primary); }
+.cc-cal-fertile { background: #dbe6f3; }
+.cc-cal-today { font-weight: 700; box-shadow: inset 0 0 0 2px var(--cc-primary); }
+
+.cc-ring {
+  --size: 168px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 0 auto;
+}
